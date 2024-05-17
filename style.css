@@ -1,0 +1,31 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: pink;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    margin: 0;
+}
+
+.header {
+    font-family: monospace;
+    text-align: center;
+}
+
+.playground {
+    background-color: aliceblue;
+    height: 100%;
+}
+
+.car {
+    width: 40px;
+    height: 40px;
+    background-color: red;
+    border-radius: 10px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+}
