@@ -1,2 +1,16 @@
-- Maze to walk.
-1. Car not rotating.
+1. Car not rotating. --DONE
+
+- Maze to drive
+1    1. How to make road UI.    
+3    2. boundary conditions.
+2    3. Car starts outside maze.
+4    4. Car should go into maze, not outside.
+        4.1. Maybe only right works.
+5    5. Winning alert on reaching exit hole.
+
+
+    6. Wall bang vibrate.
+    7. Trailing line.
+    8. 3 lifes.
+        8.1. Life loss if car backtracks.
+            - If new position is on track, die.

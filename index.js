@@ -1,3 +1,4 @@
+const SPEED = 10;
 const directions = {
     UP: 38,
     LEFT: 37,
@@ -12,7 +13,7 @@ const moveCar = event => {
 
     switch (key) {
         case directions.UP:
-            car.style.top = (top - 10) + "px";
+            car.style.top = (top - SPEED) + "px";
             car.style.boxShadow = "0px -20px 10px yellow";
             car.style.border = "none";
             car.style.borderTop = "5px dashed white";
@@ -20,7 +21,7 @@ const moveCar = event => {
             break;
     
         case directions.DOWN:
-            car.style.top = (top + 10) + "px";
+            car.style.top = (top + SPEED) + "px";
             car.style.boxShadow = "0px 20px 10px yellow";
             car.style.border = "none";
             car.style.borderTop = "5px dashed darkred";
@@ -28,7 +29,7 @@ const moveCar = event => {
             break;
 
         case directions.LEFT:
-            car.style.left = (left - 10) + "px";
+            car.style.left = (left - SPEED) + "px";
             car.style.border = "none";
             car.style.boxShadow = "-20px 0px 10px yellow";
             car.style.borderLeft = "5px dashed white";
@@ -36,7 +37,7 @@ const moveCar = event => {
             break;
 
         case directions.RIGHT:
-            car.style.left = (left + 10) + "px";
+            car.style.left = (left + SPEED) + "px";
             car.style.border = "none";
             car.style.boxShadow = "20px 0px 10px yellow";
             car.style.borderLeft = "5px dashed darkred";
