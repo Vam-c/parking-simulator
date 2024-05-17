@@ -24,13 +24,6 @@ body {
     gap: 5px;
 }
 
-.block {
-    border-left: 5px solid black;
-    border-right: 5px solid black;
-    /* border-top: 5px solid black; */
-    /* border-bottom: 5px solid black; */
-}
-
 div>span {
     display: inline-block;
     transform-origin: 0 0;
@@ -46,6 +39,7 @@ div>span {
     background-color: red;
     border-radius: 10px;
     position: absolute;
-    top: 50%;
-    left: 50%;
+    box-shadow: 20px 0px 10px yellow;
+    border-right: 5px dashed white;
+    border-left: 5px dashed darkred;
 }

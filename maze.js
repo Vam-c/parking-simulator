@@ -74,7 +74,6 @@ maze.forEach((row, rowI) => {
         if (col[3] === 1) div.style.borderRight = "5px solid black";
 
         // Add start and end labels.
-
         mazeElement.appendChild(div);
     });
 });
