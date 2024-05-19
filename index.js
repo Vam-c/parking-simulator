@@ -1,13 +1,10 @@
-// const FRICTION = 1;
-const ACCELERATION = 0.1;
-const DIRECTIONS = {
-    UP: 38,
-    LEFT: 37,
-    DOWN: 40,
-    RIGHT: 39
-};
+// map to check which keys are being held/pressed.
+const keys = {};
 
 // Car state variables.
+// const FRICTION = 1;
+const ACCELERATION = 0.1;
+
 let acceleration = { x: 0, y: 0 };
 let velocity = { x: 0, y: 0 };
 let angle = 0;
@@ -15,49 +12,52 @@ let position = { x: 0, y: 0 };
 
 // UP and DOWN keys accelerate and brake.
 // RIGHT and LEFT keys rotate it.
-const moveCar = event => {
-    const key = event.keyCode;
-    const prevVelocity = Math.sqrt(Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2));
+const moveCar = () => {
+    const prevVelocity = Math.sqrt(
+        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
+    );
 
-    switch (key) {
-        case DIRECTIONS.UP:
-            acceleration.x = ACCELERATION * Math.cos(angle * Math.PI / 180);
-            acceleration.y = ACCELERATION * Math.sin(angle * Math.PI / 180);
-            break;
-    
-        case DIRECTIONS.DOWN:
-            // TODO: separate braking and reverse accelerations.
-            acceleration.x = -2 * ACCELERATION * Math.cos(angle * Math.PI / 180);
-            acceleration.y = -2 * ACCELERATION * Math.sin(angle * Math.PI / 180);
-            break;
+    if (keys.ArrowUp) {
+        acceleration.x = ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        acceleration.y = ACCELERATION * Math.sin((angle * Math.PI) / 180);
+    }
 
-        case DIRECTIONS.LEFT:
-            angle = (angle - 5) % 360;
+    if (keys.ArrowDown) {
+        const revAcceleration =
+            velocity.x * acceleration.x > 0
+                ? 0.1 * ACCELERATION
+                : 2 * ACCELERATION;
+        acceleration.x = -revAcceleration * Math.cos((angle * Math.PI) / 180);
+        acceleration.y = -revAcceleration * Math.sin((angle * Math.PI) / 180);
+    }
 
-            // Update velocities to ensure the car turns accordingly.
-            velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
-            velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
-            break;
+    if (keys.ArrowLeft) {
+        angle = (angle - 1) % 360;
 
-        case DIRECTIONS.RIGHT:
-            angle = (angle + 5) % 360;
+        // Update velocities to ensure the car turns accordingly.
+        velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
+        velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
+    }
 
-            // Update velocities to ensure the car turns accordingly.
-            velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
-            velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
-            break;
+    if (keys.ArrowRight) {
+        angle = (angle + 1) % 360;
 
-        default:
-            console.log("Invalid Key")
-            break;
+        // Update velocities to ensure the car turns accordingly.
+        velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
+        velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
     }
 };
+setInterval(moveCar, 1);
 
-// moveCar as per user's interaction.
-document.addEventListener("keydown", moveCar);
+// Update user's input to input array.
+document.addEventListener("keydown", event => {
+    keys[event.key] = true;
+});
 
-// Reset acceleration on keyup.
-document.addEventListener("keyup", () => {
+// Reset acceleration and keys map on keyup.
+document.addEventListener("keyup", event => {
+    keys[event.key] = false;
+
     acceleration.x = 0;
     acceleration.y = 0;
 });
@@ -69,8 +69,8 @@ setInterval(() => {
 
     // if (velocity.y !== 0)
     //     acceleration.y += FRICTION * (velocity.y > 0 ? -1 : velocity.y < 0 ? 1 : 0);
-    
-    console.log(acceleration, velocity, position);
+
+    // console.log(acceleration, velocity, position);
 
     // Calculate speed of the car.
     velocity.x += acceleration.x;
