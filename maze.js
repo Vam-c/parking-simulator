@@ -61,12 +61,6 @@ maze.forEach((row, rowI) => {
         // Create new maze block.
         const div = document.createElement("div");
 
-        if (rowI === start[0] && colI === start[1])
-            div.innerHTML = "<span>START</span>";
-
-        if (rowI === end[0] && colI === end[1])
-            div.innerHTML = "<span>FINISH</span>";
-
         // Define it's borders.
         if (col[0] === 1) div.style.borderTop = "5px solid black";
         if (col[1] === 1) div.style.borderBottom = "5px solid black";

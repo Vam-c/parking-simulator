@@ -1,3 +1,5 @@
+// const FRICTION = 1;
+const ACCELERATION = 0.1;
 const DIRECTIONS = {
     UP: 38,
     LEFT: 37,
@@ -18,13 +20,14 @@ const moveCar = event => {
 
     switch (key) {
         case DIRECTIONS.UP:
-            acceleration.x = 5 * Math.cos(angle * Math.PI / 180);
-            acceleration.y = 5 * Math.sin(angle * Math.PI / 180);
+            acceleration.x = ACCELERATION * Math.cos(angle * Math.PI / 180);
+            acceleration.y = ACCELERATION * Math.sin(angle * Math.PI / 180);
             break;
     
         case DIRECTIONS.DOWN:
-            acceleration.x = -7 * Math.cos(angle * Math.PI / 180);
-            acceleration.y = -7 * Math.sin(angle * Math.PI / 180);
+            // TODO: separate braking and reverse accelerations.
+            acceleration.x = -2 * ACCELERATION * Math.cos(angle * Math.PI / 180);
+            acceleration.y = -2 * ACCELERATION * Math.sin(angle * Math.PI / 180);
             break;
 
         case DIRECTIONS.LEFT:
@@ -52,8 +55,11 @@ document.addEventListener("keyup", () => {
 
 setInterval(() => {
     // Car decelerates due to friction (only if it is moving).
-    velocity.x += velocity.x > 0 ? -1 : velocity.x < 0 ? 1 : 0;
-    velocity.y += velocity.y > 0 ? -1 : velocity.y < 0 ? 1 : 0;
+    // if (velocity.x !== 0)
+    //     acceleration.x += FRICTION * (velocity.x > 0 ? -1 : velocity.x < 0 ? 1 : 0);
+
+    // if (velocity.y !== 0)
+    //     acceleration.y += FRICTION * (velocity.y > 0 ? -1 : velocity.y < 0 ? 1 : 0);
     
     console.log(acceleration, velocity, position);
 
@@ -70,4 +76,4 @@ setInterval(() => {
     car.style.left = position.x + "px";
     car.style.top = position.y + "px";
     car.style.rotate = angle + "deg";
-}, 100);
+}, 1);
