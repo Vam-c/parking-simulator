@@ -17,6 +17,7 @@ let position = { x: 0, y: 0 };
 // RIGHT and LEFT keys rotate it.
 const moveCar = event => {
     const key = event.keyCode;
+    const prevVelocity = Math.sqrt(Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2));
 
     switch (key) {
         case DIRECTIONS.UP:
@@ -32,10 +33,18 @@ const moveCar = event => {
 
         case DIRECTIONS.LEFT:
             angle = (angle - 5) % 360;
+
+            // Update velocities to ensure the car turns accordingly.
+            velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
+            velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
             break;
 
         case DIRECTIONS.RIGHT:
             angle = (angle + 5) % 360;
+
+            // Update velocities to ensure the car turns accordingly.
+            velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
+            velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
             break;
 
         default:
