@@ -18,8 +18,8 @@ const moveCar = () => {
     );
 
     if (keys.ArrowUp) {
-        acceleration.x = ACCELERATION * Math.cos((angle * Math.PI) / 180);
-        acceleration.y = ACCELERATION * Math.sin((angle * Math.PI) / 180);
+        acceleration.x = ACCELERATION * Math.cos(angle * Math.PI / 180);
+        acceleration.y = ACCELERATION * Math.sin(angle * Math.PI / 180);
     }
 
     if (keys.ArrowDown) {
@@ -27,24 +27,28 @@ const moveCar = () => {
             velocity.x * acceleration.x > 0
                 ? 0.1 * ACCELERATION
                 : 2 * ACCELERATION;
-        acceleration.x = -revAcceleration * Math.cos((angle * Math.PI) / 180);
-        acceleration.y = -revAcceleration * Math.sin((angle * Math.PI) / 180);
+        acceleration.x = -revAcceleration * Math.cos(angle * Math.PI / 180);
+        acceleration.y = -revAcceleration * Math.sin(angle * Math.PI / 180);
     }
 
     if (keys.ArrowLeft) {
+        // Car cannot turn while stationary.
+        if (prevVelocity === 0) return;
+        
         angle = (angle - 1) % 360;
-
         // Update velocities to ensure the car turns accordingly.
-        velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
-        velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
+        velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
+        velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
     }
 
     if (keys.ArrowRight) {
-        angle = (angle + 1) % 360;
+        // Car cannot turn while stationary.
+        if (prevVelocity === 0) return;
 
+        angle = (angle + 1) % 360;
         // Update velocities to ensure the car turns accordingly.
-        velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
-        velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
+        velocity.x = prevVelocity * Math.cos(angle * Math.PI / 180);
+        velocity.y = prevVelocity * Math.sin(angle * Math.PI / 180);
     }
 };
 setInterval(moveCar, 1);
