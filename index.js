@@ -5,7 +5,6 @@ const keys = {};
 const FRICTION = 1;
 const ACCELERATION = 0.001;
 
-let acceleration = { x: 0, y: 0 };
 let velocity = { x: 0, y: 0 };
 let angle = 0;
 let position = { x: 0, y: 0 };
@@ -13,23 +12,20 @@ let position = { x: 0, y: 0 };
 // UP and DOWN keys accelerate and brake.
 // RIGHT and LEFT keys rotate it.
 const moveCar = () => {
-    const prevVelocity = Math.sqrt(
-        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
-    ) * isForward();
-
     if (keys.ArrowUp) {
-        acceleration.x = ACCELERATION * Math.cos((angle * Math.PI) / 180);
-        acceleration.y = ACCELERATION * Math.sin((angle * Math.PI) / 180);
+        velocity.x += ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        velocity.y += ACCELERATION * Math.sin((angle * Math.PI) / 180);
     }
 
     if (keys.ArrowDown) {
-        const revAcceleration =
-            velocity.x * acceleration.x > 0
-                ? 0.1 * ACCELERATION
-                : 2 * ACCELERATION;
-        acceleration.x = -revAcceleration * Math.cos((angle * Math.PI) / 180);
-        acceleration.y = -revAcceleration * Math.sin((angle * Math.PI) / 180);
+        // TODO: separate braking and reversing accelerations.
+        velocity.x += -2 * ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        velocity.y += -2 * ACCELERATION * Math.sin((angle * Math.PI) / 180);
     }
+
+    const prevVelocity = Math.sqrt(
+        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
+    ) * isForward();
 
     if (keys.ArrowLeft) {
         // Car cannot turn while stationary.
@@ -46,7 +42,7 @@ const moveCar = () => {
         // Car cannot turn while stationary.
         if (prevVelocity === 0) return;
 
-        angle = (angle + 0.1) % 360;
+        angle = (angle + 1) % 360;
         // Update velocities to ensure the car turns accordingly.
         velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
         velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
@@ -59,12 +55,9 @@ document.addEventListener("keydown", event => {
     keys[event.key] = true;
 });
 
-// Reset acceleration and keys map on keyup.
+// Reset keys map on keyup.
 document.addEventListener("keyup", event => {
     keys[event.key] = false;
-
-    acceleration.x = 0;
-    acceleration.y = 0;
 });
 
 // Checks whether the car is travelling forwards.
@@ -91,10 +84,6 @@ setInterval(() => {
 
     // if (velocity.y !== 0)
     //     acceleration.y += FRICTION * (velocity.y > 0 ? -1 : velocity.y < 0 ? 1 : 0);
-
-    // Calculate speed of the car.
-    velocity.x += acceleration.x;
-    velocity.y += acceleration.y;
 
     // Move car in it's direction by the value of speed (in pixels);
     position.x = position.x + velocity.x;
