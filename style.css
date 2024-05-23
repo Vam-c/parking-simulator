@@ -12,7 +12,8 @@ body {
 
 .header {
     font-family: monospace;
-    text-align: center;
+    display: flex;
+    justify-content: end;
 }
 
 .maze {
@@ -24,15 +25,6 @@ body {
     gap: 5px;
 }
 
-div>span {
-    display: inline-block;
-    transform-origin: 0 0;
-    transform: translateX(30px) rotate(90deg);
-    font-size: 30px;
-    font-weight: 600;
-    color: green;
-}
-
 .car {
     width: 80px;
     height: 40px;
@@ -42,4 +34,23 @@ div>span {
     box-shadow: 20px 0px 10px yellow;
     border-right: 5px dashed white;
     border-left: 5px dashed darkred;
+}
+
+.speedometer {
+    width: 100px;
+    height: 100px;
+    background-color: antiquewhite;
+    border-radius: 40px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.speedometer span:first-child {
+    color: darkcyan;
+    font-weight: 700;
+    font-size: 1.5rem;
 }

@@ -81,6 +81,7 @@ const isForward = () => {
     return magicNumber;
 };
 
+// Render details asynchronously.
 setInterval(() => {
     // Decelerate due to friction only if user is not accelerating/decelerating.
     if (!(keys.ArrowUp || keys.ArrowDown)) applyFriction();
@@ -94,6 +95,14 @@ setInterval(() => {
     car.style.rotate = angle + "deg";
     car.style.top = position.y + "px";
     car.style.left = position.x + "px";
+
+    // Update speed.
+    const speedTag = document.getElementById("speed");
+    const speed = Math.sqrt(
+        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
+    );
+
+    speedTag.innerText = speed.toFixed(1);
 }, 1);
 
 const applyFriction = () => {
