@@ -2,8 +2,10 @@
 const keys = {};
 
 // Car state variables.
-const FRICTION = 1;
-const ACCELERATION = 0.001;
+const ACCELERATION = 0.1;
+const FRICTION = ACCELERATION * 0.8;
+const MAX_SPEED = 100;
+const STEERING_SENSITIVITY = 2;
 
 let velocity = { x: 0, y: 0 };
 let angle = 0;
@@ -15,25 +17,30 @@ const moveCar = () => {
     if (keys.ArrowUp) {
         velocity.x += ACCELERATION * Math.cos((angle * Math.PI) / 180);
         velocity.y += ACCELERATION * Math.sin((angle * Math.PI) / 180);
+
+        if (velocity.x > MAX_SPEED) velocity.x = MAX_SPEED;
+        if (velocity.y > MAX_SPEED) velocity.y = MAX_SPEED;
     }
 
     if (keys.ArrowDown) {
         // TODO: separate braking and reversing accelerations.
-        velocity.x += -2 * ACCELERATION * Math.cos((angle * Math.PI) / 180);
-        velocity.y += -2 * ACCELERATION * Math.sin((angle * Math.PI) / 180);
+        velocity.x += -ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        velocity.y += -ACCELERATION * Math.sin((angle * Math.PI) / 180);
+
+        if (velocity.x < -MAX_SPEED) velocity.x = -MAX_SPEED;
+        if (velocity.y < -MAX_SPEED) velocity.y = -MAX_SPEED;
     }
 
-    const prevVelocity = Math.sqrt(
-        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
-    ) * isForward();
+    const prevVelocity =
+        Math.sqrt(Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)) *
+        isForward();
 
     if (keys.ArrowLeft) {
         // Car cannot turn while stationary.
         if (prevVelocity === 0) return;
 
-        angle = (angle - 1) % 360;
+        angle = (angle - STEERING_SENSITIVITY) % 360;
         // Update velocities to ensure the car turns accordingly.
-        // When the car is travelling in reverse, multiply x by -1.
         velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
         velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
     }
@@ -42,7 +49,7 @@ const moveCar = () => {
         // Car cannot turn while stationary.
         if (prevVelocity === 0) return;
 
-        angle = (angle + 1) % 360;
+        angle = (angle + STEERING_SENSITIVITY) % 360;
         // Update velocities to ensure the car turns accordingly.
         velocity.x = prevVelocity * Math.cos((angle * Math.PI) / 180);
         velocity.y = prevVelocity * Math.sin((angle * Math.PI) / 180);
@@ -65,25 +72,18 @@ const isForward = () => {
     const v = velocity.x === 0 ? 1 : Math.sign(velocity.x);
     let magicNumber = Math.sign(Math.atan(velocity.y / velocity.x) * v);
 
-
     // 3rd and 4th quadrants have the magicNumber as -1 when going forward.
-    if (angle < 360 && angle > 180 || angle < 0 && angle >= -180)
+    if ((angle < 360 && angle > 180) || (angle < 0 && angle >= -180))
         magicNumber = -magicNumber;
 
     if (isNaN(magicNumber) || magicNumber === 0) magicNumber = v;
-    // if (magicNumber === 0 && velocity.x < 0) magicNumber = -1;
-    if (magicNumber !== -1)
-        console.log(v, velocity.x, Math.atan(velocity.y/velocity.x), angle, magicNumber);
+
     return magicNumber;
 };
 
 setInterval(() => {
-    // Car decelerates due to friction (only if it is moving).
-    // if (velocity.x !== 0)
-    //     acceleration.x += FRICTION * (velocity.x > 0 ? -1 : velocity.x < 0 ? 1 : 0);
-
-    // if (velocity.y !== 0)
-    //     acceleration.y += FRICTION * (velocity.y > 0 ? -1 : velocity.y < 0 ? 1 : 0);
+    // Decelerate due to friction only if user is not accelerating/decelerating.
+    if (!(keys.ArrowUp || keys.ArrowDown)) applyFriction();
 
     // Move car in it's direction by the value of speed (in pixels);
     position.x = position.x + velocity.x;
@@ -91,7 +91,21 @@ setInterval(() => {
 
     // Render car.
     const car = document.querySelector(".car");
-    car.style.left = position.x + "px";
-    car.style.top = position.y + "px";
     car.style.rotate = angle + "deg";
+    car.style.top = position.y + "px";
+    car.style.left = position.x + "px";
 }, 1);
+
+const applyFriction = () => {
+    // Car decelerates due to friction (only if it is moving).
+    // Decelerate x and y components proportionally so that the car doesn't slide.
+    const frictionX = FRICTION * Math.cos((angle * Math.PI) / 180);
+    const frictionY = FRICTION * Math.sin((angle * Math.PI) / 180);
+
+    const updatedX = velocity.x ? velocity.x - frictionX * isForward() : 0;
+    const updatedY = velocity.y ? velocity.y - frictionY * isForward() : 0;
+
+    // Friction brings the car to a stop, doesn't provide reverse acceleration.
+    velocity.x = Math.sign(velocity.x) === Math.sign(updatedX) ? updatedX : 0;
+    velocity.y = Math.sign(velocity.y) === Math.sign(updatedY) ? updatedY : 0;
+};
