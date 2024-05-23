@@ -11,9 +11,8 @@ body {
 }
 
 .header {
+    text-align: center;
     font-family: monospace;
-    display: flex;
-    justify-content: end;
 }
 
 .maze {
@@ -31,9 +30,9 @@ body {
     background-color: red;
     border-radius: 10px;
     position: absolute;
-    box-shadow: 20px 0px 10px yellow;
     border-right: 5px dashed white;
     border-left: 5px dashed darkred;
+    box-shadow: 20px 0px 10px yellow;
 }
 
 .speedometer {
@@ -47,6 +46,10 @@ body {
     align-items: center;
     justify-content: center;
     flex-direction: column;
+
+    position: absolute;
+    top: 10px;
+    right: 10px;
 }
 
 .speedometer span:first-child {

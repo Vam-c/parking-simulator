@@ -4,7 +4,7 @@ const keys = {};
 // Car state variables.
 const ACCELERATION = 0.1;
 const FRICTION = ACCELERATION * 0.8;
-const MAX_SPEED = 100;
+const MAX_SPEED = 10;
 const STEERING_SENSITIVITY = 2;
 
 let velocity = { x: 0, y: 0 };
@@ -15,20 +15,32 @@ let position = { x: 0, y: 0 };
 // RIGHT and LEFT keys rotate it.
 const moveCar = () => {
     if (keys.ArrowUp) {
-        velocity.x += ACCELERATION * Math.cos((angle * Math.PI) / 180);
-        velocity.y += ACCELERATION * Math.sin((angle * Math.PI) / 180);
+        const newX =
+            velocity.x + ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        const newY =
+            velocity.y + ACCELERATION * Math.sin((angle * Math.PI) / 180);
 
-        if (velocity.x > MAX_SPEED) velocity.x = MAX_SPEED;
-        if (velocity.y > MAX_SPEED) velocity.y = MAX_SPEED;
+        // Update velocities if withing speed limit.
+        const speed = Math.sqrt(Math.pow(newX, 2) + Math.pow(newY, 2));
+        if (speed <= MAX_SPEED) {
+            velocity.x = newX;
+            velocity.y = newY;
+        }
     }
 
     if (keys.ArrowDown) {
         // TODO: separate braking and reversing accelerations.
-        velocity.x += -ACCELERATION * Math.cos((angle * Math.PI) / 180);
-        velocity.y += -ACCELERATION * Math.sin((angle * Math.PI) / 180);
+        const newX =
+            velocity.x + -ACCELERATION * Math.cos((angle * Math.PI) / 180);
+        const newY =
+            velocity.y + -ACCELERATION * Math.sin((angle * Math.PI) / 180);
 
-        if (velocity.x < -MAX_SPEED) velocity.x = -MAX_SPEED;
-        if (velocity.y < -MAX_SPEED) velocity.y = -MAX_SPEED;
+        // Update velocities if withing speed limit.
+        const speed = Math.sqrt(Math.pow(newX, 2) + Math.pow(newY, 2));
+        if (speed <= MAX_SPEED) {
+            velocity.x = newX;
+            velocity.y = newY;
+        }
     }
 
     const prevVelocity =
@@ -98,9 +110,7 @@ setInterval(() => {
 
     // Update speed.
     const speedTag = document.getElementById("speed");
-    const speed = Math.sqrt(
-        Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2)
-    );
+    const speed = 2 * Math.sqrt(Math.pow(velocity.x, 2) + Math.pow(velocity.y, 2));
 
     speedTag.innerText = speed.toFixed(1);
 }, 1);
